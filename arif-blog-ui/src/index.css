@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fafafa;
+  --text: #525252;
+  --text-h: #171717;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #2563eb; 
+  --accent-soft: rgba(37, 99, 235, 0.1);
+}
+
+.dark {
+  --bg: #0a0a0a;
+  --text: #a1a1aa;
+  --text-h: #f4f4f5;
+  --border: #27272a;
+  --accent: #3b82f6; 
+  --accent-soft: rgba(59, 130, 246, 0.15);
+}
+
+/* 1. SCROLL'U ÖZGÜR BIRAKAN KISIM */
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%; /* Sabit height yerine min-height */
+  width: 100%; 
+  background-color: var(--bg);
+  /* Scrollbar'ı daha modern gösterelim */
+  scrollbar-gutter: stable; 
+}
+
+#root {
+  width: 100%;
+  /* flex-direction: column ve min-height içeriğin büyümesine izin verir */
+  min-height: 100dvh; 
+  display: flex;
+  flex-direction: column;
+  /* overflow: hidden SİLİNDİ - Yerine auto veya unset */
+  overflow-y: auto; 
+  overflow-x: hidden;
+}
+
+/* 2. Transition & Selection */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: white;
+}
+
+/* 3. Profesyonel Scrollbar (Opsiyonel ama şık durur) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}

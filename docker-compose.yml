@@ -1,0 +1,15 @@
+services:
+  arifblog-db:
+    image: postgres:latest
+    container_name: arifblog-db
+    environment:
+      POSTGRES_USER: arif_kullanici
+      POSTGRES_PASSWORD: arif_sifre12345
+      POSTGRES_DB: arifblog_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql # Burayı güncelledik
+
+volumes:
+  postgres_data:

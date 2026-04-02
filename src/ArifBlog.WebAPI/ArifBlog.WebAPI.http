@@ -1,0 +1,6 @@
+@ArifBlog.WebAPI_HostAddress = http://localhost:5095
+
+GET {{ArifBlog.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
